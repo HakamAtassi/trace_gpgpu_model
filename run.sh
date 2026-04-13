@@ -4,11 +4,10 @@ export CUDA_INSTALL_PATH=/usr/local/cuda
 export PATH=$CUDA_INSTALL_PATH/bin:$PATH
 export CUDA_VISIBLE_DEVICES=0
 
-MODEL="meta-llama/Llama-3.2-1B"
-#zai-org/GLM-5.1
-#moonshotai/Kimi-K2.5
-#deepseek-ai/DeepSeek-V3.2
-
+#MODEL="meta-llama/Llama-3.2-1B"
+MODEL="zai-org/GLM-5.1"
+#MODEL="MiniMaxAI/MiniMax-M2.5"
+#MODEL="Qwen/Qwen3.5-397B-A17B"
 
 LAYERS="0:4"       # slice notation: 0:4 = layers 0-3, 4:6 = layers 4-5, "all" = every layer
 SEQ_LEN=112
