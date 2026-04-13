@@ -1,12 +1,9 @@
-import argparse
-from transformers import AutoModelForCausalLM, AutoTokenizer
-import context, decode, prefill
+import os
 import torch
 import pickle
 
-def run(model, tokenizer, 
-        seq_len:int,
-        ):
+
+def run(model, tokenizer, seq_len: int):
     """Creates a context to be used by online decoding in simulation"""
 
 
@@ -49,5 +46,6 @@ def run(model, tokenizer,
 
 
     # save KV
+    os.makedirs("pickle", exist_ok=True)
     with open("pickle/to_decode.pkl", "wb") as f:
         pickle.dump(to_decode, f)
